@@ -8,6 +8,8 @@ mastodon_post_url: "https://ruby.social/@Ruby_AZ/117057342906555846"
 bluesky_post_url: "https://bsky.app/profile/rubyaz.bsky.social/post/3msjwwpcf322r"
 ---
 
+<img src="/images/deploying_with_kamal_day_2.webp" alt="Deploying with Kamal, Day 2" style="display: block; margin: 0 auto 2rem auto; border-radius: 12px; max-width: 100%;">
+
 ## Talks
 
 This month we had Marc Heiligers presenting on Deploying with Kamal, Day 2.
