@@ -110,8 +110,6 @@ def update_front_matter_field(content, key, value)
 end
 
 def cmd_publish(args)
-  require "readline"
-
   posts = Dir.glob("src/_posts/*.md").map do |path|
     content = File.read(path)
     fm, _ = parse_front_matter(content)
