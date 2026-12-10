@@ -34,6 +34,7 @@ gem "bridgetown", "~> 2.2.2"
 # (you can optionally limit this to the "development" group)
 
 gem "falcon"
+gem "causeway", "~> 0.2"
 
 
 # Uncomment to use the Inspectors API to manipulate the output

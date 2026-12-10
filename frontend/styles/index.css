@@ -730,6 +730,7 @@ hr {
 }
 .post-actions {
   display: flex;
+  justify-content: center;
   gap: 1rem;
 }
 .post-content {
@@ -743,6 +744,15 @@ hr {
   color: var(--color-deep-purple);
 }
 .post-content a:not(.btn--primary-alt) { color: var(--color-secondary); text-decoration: underline; }
+.post-content a.btn--primary-alt,
+.post-content a.btn--secondary {
+  display: inline-block;
+}
+.post-content p:has(> a.btn--primary-alt:only-child),
+.post-content p:has(> a.btn--secondary:only-child) {
+  text-align: center;
+  margin: 2.5rem 0;
+}
 .post-content hr { border-top: 1px solid var(--color-surface-dim); margin: 3rem 0; border-bottom: none; border-left: none; border-right: none; }
 .post-footer {
   margin-top: 4rem;

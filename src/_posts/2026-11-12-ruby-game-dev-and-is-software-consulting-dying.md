@@ -5,7 +5,9 @@ event_date: "2026-11-19"
 tags: ["meetup"]
 meetup_link: "https://www.meetup.com/ruby-az/events/317403507/"
 mastodon_post_url: "https://ruby.social/@Ruby_AZ/117606165453430010"
+mastodon_post_id: "117606165453430010"
 bluesky_post_url: "https://bsky.app/profile/rubyaz.bsky.social/post/3n25o6c3snm2x"
+bluesky_post_id: "at://did:plc:waj7nkihzgi3s7lon4djyx3p/app.bsky.feed.post/3n25o6c3snm2x"
 ---
 
 <img src="/images/game_dev_and_consulting.webp" alt="Ruby Game Dev & Is Software Consulting Dying?" style="display: block; margin: 0 auto 2rem auto; border-radius: 12px; max-width: 100%;">

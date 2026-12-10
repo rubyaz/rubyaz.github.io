@@ -71,11 +71,13 @@ This launches an interactive wizard that lets you:
 - Edit the social media post text inline.
 - Automatically publish the post to **Mastodon** and **Bluesky** using credentials stored in 1Password.
 
+Posting uses the [causeway](https://github.com/FASCINATION-works/causeway) gem, which shortens posts that are too long for a platform while keeping the links and hashtags at the end.
+
 **Threaded Replies**: 
-The first time you publish an event, `bin/event publish` will save the generated Mastodon and Bluesky URLs directly into the post's markdown front matter. If you run `bin/event publish` again for the *same* event (e.g. to send a Reminder or Post-Event recap), it will automatically fetch those URLs and post your new updates as **threaded replies** to the original post on both platforms!
+The first time you publish an event, `bin/event publish` will save the Mastodon and Bluesky post URLs and IDs (`mastodon_post_url`, `mastodon_post_id`, `bluesky_post_url`, `bluesky_post_id`) into the post's markdown front matter. If you run `bin/event publish` again for the *same* event (e.g. to send a Reminder or Post-Event recap), it will use those IDs to post your new updates as **threaded replies** to the original post on both platforms!
 
 ### Troubleshooting Social Publishing
-- **"Failed to retrieve Mastodon/Bluesky token from 1Password"**: This usually means your terminal session's 1Password CLI authentication has timed out or is pointed at the wrong account. Run `op signin` in your terminal to unlock the CLI, and try again!
+- **"Mastodon token not configured" / "Bluesky handle not configured"**, usually after a `[1Password Error]`: This usually means your terminal session's 1Password CLI authentication has timed out or is pointed at the wrong account. Run `op signin` in your terminal to unlock the CLI, and try again!
 
 ## Deployment
 

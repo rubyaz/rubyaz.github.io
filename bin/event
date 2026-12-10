@@ -1,16 +1,31 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
+require "bundler/setup"
 require "date"
 require "fileutils"
-require_relative "../lib/publishers/publisher"
-require_relative "../lib/publishers/mastodon_publisher"
-require_relative "../lib/publishers/bluesky_publisher"
+require "causeway"
 
-PUBLISHERS = [
-  MastodonPublisher.new,
-  BlueskyPublisher.new
-].freeze
+OP_MASTODON_TOKEN = "op://kfwlipdix57khyxqu75jssdpbq/db7ybuqiegezwyx3wevc6ymj4u/API/Access_Token"
+OP_BLUESKY_HANDLE = "op://kfwlipdix57khyxqu75jssdpbq/ye56thdtqjc55kmgnouoiemwiq/API/Handle"
+OP_BLUESKY_APP_PASSWORD = "op://kfwlipdix57khyxqu75jssdpbq/ye56thdtqjc55kmgnouoiemwiq/API/App_Password"
+
+def fetch_op_secret(op_path)
+  output = `op read "#{op_path}" 2>&1`
+  return output.strip if $?.success?
+
+  puts "\n[1Password Error]: #{output.strip}"
+  nil
+end
+
+# Secrets are read from 1Password only when a publisher needs them.
+Causeway.configure do |c|
+  c.publishers = %i[mastodon bluesky]
+  c.mastodon_instance = "https://ruby.social"
+  c.mastodon_token = -> { fetch_op_secret(OP_MASTODON_TOKEN) }
+  c.bluesky_handle = -> { fetch_op_secret(OP_BLUESKY_HANDLE) }
+  c.bluesky_app_password = -> { fetch_op_secret(OP_BLUESKY_APP_PASSWORD) }
+end
 
 def usage
   puts <<~USAGE
@@ -189,26 +204,21 @@ def cmd_publish(args)
   updates_made = false
   new_content = selected[:content]
 
-  PUBLISHERS.each do |publisher|
-    existing_url = selected[:fm][publisher.front_matter_key]
-    reply_to = existing_url && !existing_url.empty? ? existing_url : nil
+  # Later posts about an event reply to its first post, threading them.
+  reply_to = Causeway.publishers.to_h { |publisher| [publisher.key, selected[:fm]["#{publisher.key}_post_id"]] }
+                     .reject { |_key, id| id.to_s.empty? }
 
-    if reply_to
-      puts "Posting to #{publisher.name} as a reply to #{reply_to}..."
-    else
-      puts "Posting to #{publisher.name}..."
-    end
-
-    result = publisher.post(final_text, reply_to: reply_to)
-
+  puts "Posting..."
+  Causeway.post(final_text, reply_to: reply_to) do |publisher, result|
     if result[:error]
-      puts "FAILED"
+      puts "#{publisher.name}: FAILED"
       puts "  #{result[:error]}"
     else
-      puts "OK"
+      puts "#{publisher.name}: OK#{" (reply)" if reply_to[publisher.key]}"
       puts "  #{result[:url]}"
-      unless reply_to
-        new_content = update_front_matter_field(new_content, publisher.front_matter_key, result[:url])
+      unless reply_to[publisher.key]
+        new_content = update_front_matter_field(new_content, "#{publisher.key}_post_url", result[:url])
+        new_content = update_front_matter_field(new_content, "#{publisher.key}_post_id", result[:id])
         updates_made = true
       end
     end
